@@ -14,6 +14,7 @@ const NAV_TABS: { id: WorkspaceTab; label: string }[] = [
   { id: 'remove-bg', label: 'Remove BG' },
   { id: 'resize', label: 'Resize & Format' },
   { id: 'rename', label: 'Bulk Rename' },
+  { id: 'metadata', label: 'Metadata' },
   { id: 'export', label: 'Batch Export' },
 ];
 

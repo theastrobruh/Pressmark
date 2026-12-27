@@ -1,5 +1,6 @@
 import {
   Archive,
+  ShieldCheck,
   ChevronUp,
   Eraser,
   FileEdit,
@@ -14,6 +15,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BatchExportWorkspace } from './components/BatchExportWorkspace';
 import { BulkRenameWorkspace } from './components/BulkRenameWorkspace';
+import { MetadataWorkspace } from './components/MetadataWorkspace';
 import { InteractiveStage } from './components/InteractiveStage';
 import { MediaQueueSidebar } from './components/MediaQueueSidebar';
 import { BgStageTool, RemoveBgPanel } from './components/RemoveBgPanel';
@@ -863,6 +865,8 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'metadata' && <MetadataWorkspace items={items} />}
+
         {activeTab === 'export' && (
           <BatchExportWorkspace
             items={items}
@@ -883,7 +887,7 @@ export default function App() {
       {/* MOBILE (< md): Thumb-Zone Bottom Tab Navigation */}
       <nav
         aria-label="Mobile workspace navigation"
-        className="md:hidden shrink-0 h-[58px] bg-[#101319] border-t border-white/[0.08] grid grid-cols-5 items-center px-1"
+        className="md:hidden shrink-0 h-[58px] bg-[#101319] border-t border-white/[0.08] grid grid-cols-6 items-center px-1"
       >
         {(
           [
@@ -891,6 +895,7 @@ export default function App() {
             { id: 'remove-bg', label: 'Cutout', Icon: Eraser },
             { id: 'resize', label: 'Resize', Icon: Maximize2 },
             { id: 'rename', label: 'Rename', Icon: FileEdit },
+            { id: 'metadata', label: 'Metadata', Icon: ShieldCheck },
             { id: 'export', label: 'Export', Icon: Archive },
           ] as { id: WorkspaceTab; label: string; Icon: typeof Stamp }[]
         ).map(({ id, label, Icon }) => {

@@ -125,6 +125,7 @@ export interface FormatConfig {
   outputFormat: OutputFormat;
   quality: number; // 0.1..1.0
   jpegBackground: string;
+  stripMetadata?: boolean;
 }
 
 export type RenameCaseTransform = 'none' | 'lower' | 'upper' | 'kebab' | 'snake';
@@ -153,7 +154,7 @@ export interface WatermarkPreset {
   isBuiltIn?: boolean;
 }
 
-export type WorkspaceTab = 'watermark' | 'remove-bg' | 'resize' | 'rename' | 'export';
+export type WorkspaceTab = 'watermark' | 'remove-bg' | 'resize' | 'rename' | 'metadata' | 'export';
 
 export interface ExportProgress {
   active: boolean;

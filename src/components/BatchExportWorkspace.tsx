@@ -1,4 +1,4 @@
-import { Archive, CheckCircle2, Download, Loader2 } from 'lucide-react';
+import { Archive, CheckCircle2, Download, Loader2, ShieldCheck } from 'lucide-react';
 import {
   ExportProgress,
   FormatConfig,
@@ -56,6 +56,10 @@ export function BatchExportWorkspace({
             <p className="text-xs text-slate-400 mt-1">
               Every photo, animated GIF, and video is rendered locally at full quality with your watermarks, cutouts, resize settings, and rename rules.
             </p>
+            <div className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>EXIF, GPS &amp; XMP metadata are automatically stripped on export</span>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
